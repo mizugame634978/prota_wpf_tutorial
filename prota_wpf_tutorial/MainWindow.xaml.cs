@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Net.Cache;
 using System.Printing;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -56,47 +57,51 @@ namespace prota_wpf_tutorial
         {
             person.Age++;
         }
-        
+
     }
 
-    public class Person: INotifyPropertyChanged
+    public class Person : INotifyPropertyChanged
     {
         private string _name = "";
         private int _age;
-        private string _job="";
+        private string _job = "";
 
 
-        public required string Name 
+        public required string Name
         {
             get => _name;
             set
             {
                 _name = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("Name"));
+                OnPropertyChanged();
             }
         }
-        public required int Age 
+        public required int Age
         {
             get => _age;
             set
             {
                 _age = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("Age"));
+                OnPropertyChanged();
             }
         }
-        public required string Job 
+        public required string Job
         {
             get => _job;
             set
             {
                 _job = value;
-                //PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("Job"));
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Job)));
+                OnPropertyChanged();
             }
         }
 
         //  INotifyPropertyChangedの必須イベント
         public event PropertyChangedEventHandler? PropertyChanged;
+
+        private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
     }
 
     public class Company
@@ -105,5 +110,5 @@ namespace prota_wpf_tutorial
         public required string Department { get; set; }
     }
 
-    
+
 }

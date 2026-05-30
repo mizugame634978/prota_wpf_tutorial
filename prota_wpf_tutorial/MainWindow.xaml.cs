@@ -19,11 +19,12 @@ namespace prota_wpf_tutorial
     /// </summary>
     public partial class MainWindow : Window
     {
+        private readonly Person person;// フィールドに変更（後でアクセスするため）
         public MainWindow()
         {
             InitializeComponent();
 
-            var person = new Person
+            person = new Person
             {
                 Name = "田中太郎",
                 Age = 30,
@@ -46,6 +47,16 @@ namespace prota_wpf_tutorial
             // → 他の部分は引き続きPersonを参照
 
         }
+        private void OnDecrementAge(object sender, RoutedEventArgs e)
+        {
+            person.Age--;
+        }
+
+        private void OnIncrementAge(object sender, RoutedEventArgs e)
+        {
+            person.Age++;
+        }
+        
     }
 
     public class Person: INotifyPropertyChanged

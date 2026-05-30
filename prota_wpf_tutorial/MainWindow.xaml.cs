@@ -1,4 +1,5 @@
-﻿using System.Net.Cache;
+﻿using System.ComponentModel;
+using System.Net.Cache;
 using System.Printing;
 using System.Text;
 using System.Windows;
@@ -47,11 +48,44 @@ namespace prota_wpf_tutorial
         }
     }
 
-    public class Person
+    public class Person: INotifyPropertyChanged
     {
-        public required string Name { get; set; }
-        public required int Age { get; set; }
-        public required string Job { get; set; }
+        private string _name = "";
+        private int _age;
+        private string _job="";
+
+
+        public required string Name 
+        {
+            get => _name;
+            set
+            {
+                _name = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("Name"));
+            }
+        }
+        public required int Age 
+        {
+            get => _age;
+            set
+            {
+                _age = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("Age"));
+            }
+        }
+        public required string Job 
+        {
+            get => _job;
+            set
+            {
+                _job = value;
+                //PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("Job"));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Job)));
+            }
+        }
+
+        //  INotifyPropertyChangedの必須イベント
+        public event PropertyChangedEventHandler? PropertyChanged;
     }
 
     public class Company
@@ -59,4 +93,6 @@ namespace prota_wpf_tutorial
         public required string Name { get; set; }
         public required string Department { get; set; }
     }
+
+    
 }

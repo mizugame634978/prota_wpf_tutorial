@@ -47,6 +47,9 @@ namespace prota_wpf_tutorial
             // → xaml上のName=CompanyGroup内のコントロールだけが、Companyを参照するように上書きしている
             // → 他の部分は引き続きPersonを参照
 
+            var counter = new Counter { Count=0};
+            CounterGroup.DataContext = counter;
+
         }
         private void OnDecrementAge(object sender, RoutedEventArgs e)
         {

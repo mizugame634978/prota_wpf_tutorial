@@ -14,7 +14,8 @@
         <!-- 人物情報エリア -->
         <GroupBox Header="人物情報" Margin="0,0,0,10">
             <StackPanel Margin="5">
-                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+
+                <StackPanel Orientation="Horizontal" Margin="0 ,0,0,10">
                     <Label Content="名前:" Width="60"/>
                     <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" 
                              Width="200" Height="25"/>
@@ -25,11 +26,12 @@
                     <Button Content="-" Width="20" Height="20" Margin="10,0,5,0" Click="OnDecrementAge"/>
                     <Button Content="+" Width="20" Height="20" Margin="5,0,0,0" Click="OnIncrementAge"/>
                 </StackPanel>
-                
+
                 <TextBlock Text="{Binding Job, StringFormat='職業: {0}'}"/>
             </StackPanel>
         </GroupBox>
 
+        <!--会社情報-->
         <GroupBox x:Name="CompanyGroup" Header="会社情報">
             <StackPanel Margin="5">
                 <TextBlock Text="{Binding Name, StringFormat='会社名: {0}'}"/>
@@ -37,5 +39,28 @@
             </StackPanel>
         </GroupBox>
 
+
+        <StackPanel x:Name="CounterGroup" Margin="20" VerticalAlignment="Center">
+            <!-- カウンター表示 -->
+            <TextBlock Text="{Binding Count, StringFormat='Count: {0}'}" 
+               FontSize="24" 
+               HorizontalAlignment="Center" 
+               Margin="0,0,0,20"/>
+
+            <!-- ボタン群 -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="－" 
+                Command="{Binding DecrementCommand}" 
+                Width="40" Height="30"/>
+                <Button Content="＋" 
+                Command="{Binding IncrementCommand}" 
+                Width="40" Height="30"/>
+            </StackPanel>
+
+            <!-- 説明テキスト -->
+            <TextBlock Text="「－」ボタンは0以下で自動無効化されます" 
+               HorizontalAlignment="Center" 
+               Margin="0,15,0,0" />
+        </StackPanel>
     </StackPanel>
 </Window>
